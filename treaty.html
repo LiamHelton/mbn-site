@@ -1,89 +1,220 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The Treaty is a quiet, private reflection from MBN Wisdom. Take your seat and hear what your ego has been trying to protect.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Treaty | MBN Wisdom</title>
+<meta name="description" content="Your ego has been defending you for years. Sit down across from it, hear its side, and sign terms you can both live with. A private reflection from MBN Wisdom.">
+<link rel="canonical" href="https://mbnwisdom.com/treaty">
+<link rel="icon" href="https://mbnwisdom.com/mbn-icon-192.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://mbnwisdom.com/treaty">
+<meta property="og:title" content="The Treaty: sit down with your ego"><meta property="og:description" content="Hear its side. Settle on terms. Come back in 30 days and see who broke it.">
+<meta property="og:image" content="https://mbnwisdom.com/treaty-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A guided peace negotiation between a person and their own ego. The reader names one thing they keep fighting, hears a defensive ego in armor make its case, trades terms, signs a treaty and reopens it in 30 days. Charcoal and gold, with an illustrated negotiating table. Also: self-reflection tool, journaling exercise, interactive ego dialogue.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
-:root{color-scheme:dark;--paper:#ece7db;--muted:#ada494;--gold:#e0bd8c;--line:#6c5639;--bg:#141414;--panel:#1b1a18}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#30271e 0,transparent 500px),var(--bg);color:var(--paper);font:18px/1.6 Georgia,serif;min-height:100vh}
-a{color:var(--gold)}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-header{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:auto;padding:22px 22px 0;gap:16px;font:600 12px/1.5 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-header a{text-decoration:none}.brand{color:var(--gold)}main{max-width:700px;margin:auto;padding:36px 22px 28px;text-align:center}
-.eyebrow{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-h1{font-weight:400;font-size:clamp(3.1rem,11vw,6rem);line-height:.98;margin:.23em 0 .1em;letter-spacing:-.055em}h2{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:400;line-height:1.2;margin:8px 0 15px}
-.intro{max-width:36rem;margin:22px auto 28px;color:var(--muted)}
-.table{width:132px;margin:25px auto 0;display:flex;align-items:center;justify-content:center;gap:8px;opacity:.86}
-.chair{width:27px;height:34px;border:1px solid var(--gold);border-radius:8px 8px 4px 4px}.desk{height:12px;width:50px;border:1px solid var(--gold);border-radius:50%}.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:24px 0}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:clamp(18px,4vw,32px);text-align:left;box-shadow:0 8px 40px #0005}
-[hidden]{display:none!important}.step{font:600 11px/1.6 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
-fieldset{border:0;padding:0;margin:0}legend{font-size:1.15rem;margin:0 0 12px}.choice{display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid #544b3c;border-radius:8px;margin:8px 0;padding:12px;min-height:48px;color:var(--paper);font:16px/1.4 system-ui,sans-serif}.choice:has(:checked){background:#322a20;border-color:var(--gold)}
-.choice input{margin:0;accent-color:var(--gold);width:18px;height:18px;flex:0 0 auto}
-label.prompt{display:block;margin:21px 0 8px;font-weight:bold}textarea{resize:vertical;width:100%;display:block;background:#131313;border:1px solid #6c6255;color:var(--paper);font:16px/1.5 system-ui,sans-serif;border-radius:8px;padding:13px;min-height:92px}
-textarea::placeholder{color:#a39a8a}.muted{font:14px/1.55 system-ui,sans-serif;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
-button{font:600 15px/1.5 system-ui,sans-serif;border:1px solid var(--gold);background:var(--gold);color:#1c160f;padding:13px 18px;border-radius:8px;min-height:48px;cursor:pointer}
-button.secondary{background:transparent;color:var(--gold);border-color:var(--line)}button.primary{flex:1}.statement{border-left:2px solid var(--gold);padding-left:15px;color:var(--paper);white-space:pre-wrap;overflow-wrap:anywhere}.summary dt{color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.07em}.summary dd{margin:3px 0 18px;color:var(--paper);white-space:pre-wrap;overflow-wrap:anywhere}.error{color:#ffb6a7;font:14px system-ui,sans-serif;min-height:1.2em;margin:10px 0}
-footer{max-width:700px;margin:0 auto;padding:0 22px 30px;text-align:center;font:13px/1.7 system-ui,sans-serif;color:var(--muted)}
-@media(max-width:380px){header{padding:16px 14px 0}main{padding:24px 14px}h1{font-size:2.9rem}.panel{padding:17px}button{padding:10px 12px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media print{body{background:#fff;color:#000}header,footer,.actions,.intro,.table,.divider,.eyebrow{display:none}main{margin:0;padding:0}h1{color:#000}.panel{background:#fff;border:1px solid #888;box-shadow:none}.summary dt,.summary dd{color:#000}}
+:root{color-scheme:dark;--bg:#171614;--panel:#23211d;--ink:#f1ece1;--soft:#bdb4a2;--gold:#d0a25f;--line:#4a4337;--red:#a3402f}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,.say{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+main,footer{max-width:680px;margin:auto;padding:0 20px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:8px 20px;background:#0f0e0d;font-size:16px;align-items:center}.top a{color:var(--gold);text-decoration:none;min-height:44px;display:flex;align-items:center}
+@media print{html,body{background:#fff}.top,#stage,footer,main>*:not(.doc){display:none!important}main{padding:0;max-width:none}.doc{background:#fff!important;box-shadow:none!important;border:1px solid #777;break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><a href="index.html" aria-label="Back to MBN Wisdom home">← MBN Wisdom</a><span class="brand">The Ego Negotiator</span></header>
-<main>
-<div class="eyebrow">A moment with yourself</div>
-<h1>The Treaty</h1>
-<div class="table" aria-hidden="true"><div class="chair"></div><div class="desk"></div><div class="chair"></div></div>
-<p class="intro">Your ego has been defending you for years, possibly from something that ended long ago. Sit down across from it. Hear its side, then settle on terms you can both live with.</p>
-<div class="divider"></div>
-<section class="panel" id="s1" aria-labelledby="h1">
-  <div class="step">One of four · Take your seat</div>
-  <h2 id="h1" tabindex="-1">What do you keep fighting?</h2>
-  <fieldset><legend>Choose what feels familiar.</legend>
-    <label class="choice"><input type="radio" name="kind" value="A grudge I still carry"> A grudge I still carry</label>
-    <label class="choice"><input type="radio" name="kind" value="A habit I keep going back to"> A habit I keep going back to</label>
-    <label class="choice"><input type="radio" name="kind" value="A fear that decides for me"> A fear that decides for me</label>
-    <label class="choice"><input type="radio" name="kind" value="A need to be right"> A need to be right</label>
-  </fieldset>
-  <label class="prompt" for="fight">Name it in a sentence.</label><textarea id="fight" maxlength="400" placeholder="One thing. Plain words." autocomplete="off"></textarea>
-  <p class="muted">Keep it simple. No identifying details are needed. You can leave the writing fields blank if you prefer to reflect privately.</p>
-  <div class="actions"><button class="primary" id="seat" type="button">Take your seat →</button></div><p class="error" id="err" role="status"></p>
-</section>
-<section class="panel" id="s2" hidden aria-labelledby="h2">
-  <div class="step">Two of four · Hear its side</div><h2 id="h2" tabindex="-1">What has it been trying to protect?</h2>
-  <p class="statement" id="named"></p>
-  <p>Imagine the part of you that learned this response is sitting across the table. Before you ask it to change, give yourself a moment to understand why it might have learned to react this way.</p>
-  <label class="prompt" for="protect">What might you have needed then?</label><textarea id="protect" maxlength="400" placeholder="Safety? Respect? A sense of belonging? Something else?" autocomplete="off"></textarea>
-  <div class="actions"><button class="secondary back" data-back="1" type="button">Back</button><button class="primary" id="hear" type="button">Hear my side →</button></div>
-</section>
-<section class="panel" id="s3" hidden aria-labelledby="h3"><div class="step">Three of four · Your side</div><h2 id="h3" tabindex="-1">What do you need now?</h2>
-  <p>What once helped you feel safe may no longer be helping you live the life you want. What would be different if you could pause before that old response decided for you?</p>
-  <label class="prompt" for="now">What matters to you today?</label><textarea id="now" maxlength="400" placeholder="I want to be able to..." autocomplete="off"></textarea>
-  <label class="prompt" for="agreement">One small agreement I can live with:</label><textarea id="agreement" maxlength="400" placeholder="The next time this comes up, I will..." autocomplete="off"></textarea>
-  <div class="actions"><button class="secondary back" data-back="2" type="button">Back</button><button class="primary" id="sign" type="button">Make my treaty →</button></div>
-</section>
-<section class="panel" id="s4" hidden aria-labelledby="h4">
-  <div class="step">Four of four · The agreement</div><h2 id="h4" tabindex="-1">Two sides. One life.</h2>
-  <p>Thank the part of you that tried to protect you. You can understand the past without letting it decide every moment ahead.</p>
-  <dl class="summary"><dt>What I have been fighting</dt><dd id="sumFight"></dd><dt>What I may have needed then</dt><dd id="sumProtect"></dd><dt>What matters to me now</dt><dd id="sumNow"></dd><dt>My agreement going forward</dt><dd id="sumAgreement"></dd></dl>
-  <p class="statement">Let this be a beginning. The next moment is another opportunity to practice.</p>
-  <div class="actions"><button class="secondary back" data-back="3" type="button">Edit my agreement</button><button class="secondary" id="print" type="button">Print my treaty</button><button class="primary" id="reset" type="button">Clear & begin again</button></div>
-</section>
-</main>
-<footer><p>This is a reflection exercise, not therapy or crisis support. If you’re in the U.S. and in crisis, <a href="https://988lifeline.org/get-help/">call or text 988</a>.</p><p>Your writing stays in this page's memory; it is not sent to MBN, stored in your account, or saved by this exercise. Use Clear &amp; begin again to erase it. Printing may save a copy on your own device.</p><p>Made by the creator of <a href="index.html">MBN Wisdom</a></p></footer>
-<noscript><p style="padding:16px;text-align:center">This private exercise needs JavaScript to move between steps. No online account is required.</p></noscript>
+<header class="top"><a href="https://mbnwisdom.com/">← MBN Wisdom</a><span class="soft">The Ego Negotiator</span></header>
+<style>
+#stage{display:block;width:100%;height:clamp(215px,44vw,390px);background:#0f0e0d}
+#shield,#visor,#glow,#paper,#ink{transition:transform 1.1s ease,opacity 1.1s ease}
+#glow,#paper,#ink{opacity:0}
+#visor{transform-origin:262px 142px}
+.s1 #shield{transform:translate(-14px,26px)}
+.s2 #shield{transform:translate(-34px,62px) rotate(-3deg)}
+.s2 #glow{opacity:.45}
+.s3 #shield,.s4 #shield{transform:translate(-90px,130px) rotate(-10deg)}
+.s3 #visor,.s4 #visor{transform:translateY(-58px) scaleY(.55)}
+.s3 #glow,.s4 #glow{opacity:1}
+.s3 #paper,.s4 #paper,.s4 #ink{opacity:1}
+</style>
+<svg id="stage" class="s0" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An armored figure, your ego, sits at a negotiating table under a lamp. The chair across from it is empty and waiting for you.">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12110f"/><stop offset="1" stop-color="#332b20"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9bd78" stop-opacity=".5"/><stop offset="1" stop-color="#e9bd78" stop-opacity=".04"/></linearGradient>
+<linearGradient id="steel" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a69f92"/><stop offset="1" stop-color="#3b3833"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5431"/><stop offset="1" stop-color="#3a2616"/></linearGradient>
+<radialGradient id="lite"><stop offset="0" stop-color="#ffe2a6"/><stop offset="1" stop-color="#d0a25f" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="-600" width="2000" height="400" fill="url(#wall)"/>
+<path d="M362 62 60 330H740L438 62Z" fill="url(#beam)"/>
+<path d="M400 0V34" stroke="#0a0908" stroke-width="4"/><path d="M356 64Q362 30 400 30T444 64Z" fill="#d0a25f"/><path d="M356 64Q400 78 444 64Q400 56 356 64Z" fill="#ffe9bd"/>
+<!-- empty chair -->
+<g fill="#4d3622"><path d="M500 118Q556 98 612 118L606 300H506Z"/><path d="M516 132Q556 116 596 132L592 284H520Z" fill="#7b2f24"/><path d="M516 132Q532 124 540 122L536 284H520Z" fill="#a3402f"/></g>
+<!-- ego -->
+<path d="M150 330Q156 214 214 200H310Q368 214 374 330Z" fill="url(#steel)"/>
+<path d="M150 330Q156 214 214 200H232Q200 250 204 330Z" fill="#2c2a26"/>
+<path d="M262 204V330M214 240Q262 262 310 240M210 276Q262 298 316 276" stroke="#2c2a26" stroke-width="3" fill="none"/>
+<path d="M298 196Q356 196 374 254Q334 240 306 246Z" fill="#b6ae9f"/><path d="M226 196Q168 196 150 254Q190 240 218 246Z" fill="#6a645a"/>
+<path d="M214 120Q214 66 262 62Q310 66 310 120L304 186Q262 214 220 186Z" fill="url(#steel)"/>
+<path d="M224 116H300V178Q262 196 224 178Z" fill="#0d0c0b"/>
+<g id="glow"><circle cx="262" cy="146" r="62" fill="url(#lite)"/><path d="M240 140q8-7 16 0M268 140q8-7 16 0M250 163q12 8 24 0" stroke="#5a3a14" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+<g id="visor"><path d="M216 116Q262 104 308 116L302 176Q264 204 262 204Q260 204 222 176Z" fill="#8c8578"/><path d="M216 116Q262 104 262 110V204Q260 204 222 176Z" fill="#5c574d"/><path d="M226 136 256 142M268 142 298 136" stroke="#0d0c0b" stroke-width="7" stroke-linecap="round"/><path d="M274 164v18M284 160v18M294 156v14" stroke="#2c2a26" stroke-width="3"/></g>
+<path d="M262 62Q250 34 210 40Q236 44 244 66Z" fill="#a3402f"/>
+<!-- table -->
+<path d="M96 306H704L780 372H20Z" fill="url(#wood)"/><path d="M96 306H704L709 311H91Z" fill="#c08a51"/><rect x="20" y="372" width="760" height="28" fill="#24170d"/>
+<g id="paper"><path d="M352 318H462L480 360H338Z" fill="#efe3c8"/><path d="M364 327H450M361 335H454M358 343H430" stroke="#9c8a68" stroke-width="2"/><g id="ink"><path d="M400 352q8-9 12 0t12-2 14 1" stroke="#241c10" stroke-width="2.5" fill="none"/><circle cx="462" cy="351" r="7" fill="#a3402f"/></g></g>
+<g id="shield"><path d="M206 214Q262 232 318 214Q322 308 262 346Q202 308 206 214Z" fill="#8a6632"/><path d="M216 226Q262 240 308 226Q310 300 262 332Q214 300 216 226Z" fill="#2a2620"/><path d="M262 236Q290 236 308 226Q310 300 262 332Z" fill="#3a342b"/><path d="M262 250V312M236 274H288" stroke="#d0a25f" stroke-width="6"/></g>
+</svg>
+
+<style>
+main{padding-block:26px 40px}
+h1{font-size:clamp(36px,9vw,50px)}
+h2{font-size:26px;margin-bottom:12px}
+.say{font-size:clamp(23px,5.6vw,31px);font-weight:400;line-height:1.28;margin:4px 0 22px}
+.who{color:var(--gold);margin:0;font-weight:600}
+.soft{color:var(--soft)}
+label,.q{display:block;font-weight:600;margin:20px 0 8px}
+input[type=text],textarea{width:100%;background:var(--panel);border:1px solid #766a55;border-radius:6px;padding:12px 14px;line-height:1.45}
+textarea{min-height:88px;resize:vertical;field-sizing:content}
+::placeholder{color:#968d7c;opacity:1}
+.opts{display:grid;gap:10px}
+.opts button,.chip{text-align:left;min-height:48px;padding:11px 16px;background:var(--panel);border:1px solid #766a55;border-radius:6px;cursor:pointer}
+.opts button:hover,.chip:hover{border-color:var(--gold)}
+.opts [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b150b;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{min-height:44px;font-size:15px;padding:8px 13px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.go,.alt{min-height:50px;padding:12px 22px;border-radius:6px;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#1b150b;font-weight:600}
+.alt{background:none;color:var(--ink);border-color:#766a55;font-weight:400}
+.err{color:#f0a090;margin:10px 0 0}
+details{margin-top:30px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;min-height:44px;color:var(--soft)}
+details p{margin:0 0 12px}
+.doc{background:#efe3c8;color:#241c10;padding:clamp(22px,6vw,44px);border-radius:3px;box-shadow:inset 0 0 0 7px #efe3c8,inset 0 0 0 8px #a07a3f;margin:18px 0;overflow-wrap:anywhere}
+.doc h2{font-size:30px;text-align:center;margin:0 0 16px}.doc h3{font:600 17px/1.3 Fraunces,Georgia,serif;margin:18px 0 3px;color:#7b2f24}.doc p{margin:0;white-space:pre-wrap}
+.sig{font:italic 27px/1.2 "Source Serif 4",Georgia,serif}
+.doc .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-top:26px}.two>div{border-top:1px solid #8d7a58;padding-top:7px}
+.quote{margin:26px 0;padding:0}.quote p{margin:0 0 6px}.quote a,.more a{color:var(--gold)}.more{border-top:1px solid var(--line);margin-top:34px;padding-top:22px}.more h2{font-size:22px}a.alt{display:inline-flex;align-items:center;text-decoration:none}
+.list{display:grid;gap:10px;margin-top:12px}.list button{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:13px 16px;cursor:pointer;overflow-wrap:anywhere}
+.list small{display:block;font-size:15px;color:var(--gold)}
+footer{border-top:1px solid var(--line);padding-block:22px 44px;font-size:15px;color:var(--soft)}footer a{color:var(--gold)}
+</style>
+<main id="app"><h1>The Treaty</h1><p>A peace negotiation between you and your ego.</p></main>
+<footer><p>This is a reflection exercise. It isn't therapy, and it isn't the place for trauma or a crisis. If you're in the U.S. and in crisis, <a href="https://988lifeline.org/get-help/">call or text 988</a>.</p><p>Your writing isn't sent to MBN. It disappears when you close this page, unless you choose to keep it on this device, print it, copy it or email it.</p><p>Made by the creator of <a href="https://mbnwisdom.com/">MBN Wisdom</a></p></footer>
+<noscript><p style="padding:20px;text-align:center">The Treaty needs JavaScript to move between steps. No account is required.</p></noscript>
 <script>
-'use strict';
-const by=id=>document.getElementById(id);
-const value=id=>by(id).value.trim();
-const chosen=()=>document.querySelector('input[name="kind"]:checked')?.value||'';
-function show(n){for(let i=1;i<=4;i++)by('s'+i).hidden=i!==n;by('h'+n).focus();by('s'+n).scrollIntoView({block:'start',behavior:'auto'});}
-by('seat').addEventListener('click',()=>{if(!chosen()&&!value('fight')){by('err').textContent='Choose an option or name what you’re fighting.';return;}by('err').textContent='';by('named').textContent=[chosen(),value('fight')].filter(Boolean).join('\n');show(2);});
-by('hear').addEventListener('click',()=>show(3));
-by('sign').addEventListener('click',()=>{by('sumFight').textContent=[chosen(),value('fight')].filter(Boolean).join('\n')||'I took a moment to reflect.';by('sumProtect').textContent=value('protect')||'I am willing to listen.';by('sumNow').textContent=value('now')||'I am willing to meet today as it is.';by('sumAgreement').textContent=value('agreement')||'I will give myself a moment before responding.';show(4);});
-for(const el of document.querySelectorAll('.back'))el.addEventListener('click',()=>show(Number(el.dataset.back)));
-by('print').addEventListener('click',()=>window.print());
-by('reset').addEventListener('click',()=>{for(const el of document.querySelectorAll('textarea'))el.value='';for(const el of document.querySelectorAll('input[name="kind"]'))el.checked=false;for(const id of ['named','sumFight','sumProtect','sumNow','sumAgreement','err'])by(id).textContent='';show(1);});
+{
+const MATTERS={
+ grudge:{t:"A grudge I still carry",ph:"What happened between me and...",
+  say:"I collected the proof. Every word, every look. If I can see the next injury coming, we never have to be powerless again. And you want me to hand that over?"},
+ habit:{t:"A habit I keep going back to",ph:"I keep...",
+  say:"You call it suffering. I call it familiar. Familiar can be predicted. Can you say that about whatever you want to replace it with?"},
+ fear:{t:"A fear that decides for me",ph:"I'm afraid that...",
+  say:"I study their expressions. I question their motives. I rehearse the argument before it happens. Somebody has to watch for danger, and you weren't doing it."},
+ right:{t:"A need to be right",ph:"I can't let it go when...",
+  say:"Being right is how I hold us together. If I let this one go, who are we?"}};
+const OPENING_QUOTES={"grudge":["14826","collection","Do not surrender your peace to what you cannot control."],"habit":["8947","collection","Follow the habit as to understand the emotion ONE had put so diligently behind it."],"fear":["14915","mindset","Would I still believe this if I weren’t afraid?"],"right":["14905","ego","I’ve won arguments and still carried them around for the rest of the day. What exactly did I win?"]};
+const GUARDS={
+ hurt:{t:"Being hurt again",say:"What you took for strength was fear wearing armor. I put it on the day we got hurt. Nobody ever told me that day was over.",
+  give:"Treating everyone who comes close as the one who hurt us.",keep:"Speak up when something truly isn't safe.",offer:"I will notice who is actually in front of me."},
+ judged:{t:"Being judged",say:"I point at them because it gives us relief. While everybody is looking in their closet, nobody is standing in ours.",
+  give:"Answering before I have finished listening.",keep:"Remind me of my worth when someone forgets it.",offer:"I will admit it first, in my own words."},
+ left:{t:"Being left",say:"I expect them to leave before they do. If I stop expecting it, I have to risk trust. I don't know how to do that.",
+  give:"Leaving early so nobody else can.",keep:"Tell me when I am giving myself away to be kept.",offer:"I will ask them to stay instead of testing if they will."},
+ control:{t:"Losing control",say:"I was only supposed to watch the door. Then I started deciding who could come in, what you could feel, and how much of the world to trust. I don't know when that happened.",
+  give:"Gripping what was never mine to hold.",keep:"Help me plan, then let the day be what it is.",offer:"I will choose one thing to handle and release the rest."},
+ enough:{t:"Not being enough",say:"I told you it would never amount to anything. That way you'd never have to find out. There is something in you I've been standing in front of.",
+  give:"Measuring me against everybody else.",keep:"Push me when I am capable of more.",offer:"I will let something be finished without needing it praised."}};
+const QUOTES={hurt:["8276","I will NOT allow the past to interfere on the present moment, UNLESS, it can bring value to it ..."],judged:["7987","ALLOW the inner-child to PLAY without criticism ..."],left:["8642","It is great to be alone when you LOVE yourself ..."],control:["9153","Have gratitude for all the things you have AND more so, for all the things you\u2019ve let go."],enough:["14847","Beneath the ego lives a gift unique to the host, often left undiscovered because fear, echoed through those around him, convinces him it will never amount to anything."]};
+const OUT={
+ none:["Nobody broke it","Thirty days, and I kept reaching for the shield out of habit. It was lighter than I remembered. What else have we been guarding that nobody is attacking?"],
+ ego:["The ego did","Something touched the old wound and I reached for the old defense. I didn't ask you first. What was I so sure was coming?"],
+ me:["I did","You promised me something in return, and then you went quiet. I noticed. What made your side harder to keep than mine?"],
+ both:["Both of us, a little","So neither of us is very good at peace yet. We're still at the table, though. Which article asked for too much?"]};
+const KEY="mbn-treaty-v1",app=document.getElementById("app"),stage=document.getElementById("stage");
+let all=[];try{all=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(all.filter(t=>t.kept)));return true}catch{return false}};
+let S={v:"home",d:{}};
+const fmt=t=>new Date(t).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+const plus30=t=>{const d=new Date(t);d.setDate(d.getDate()+30);return d.getTime()};
+const el=(tag,p={},...kids)=>{const e=document.createElement(tag);for(const k in p)k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...kids.filter(Boolean));return e};
+const btn=(t,f,c="go")=>el("button",{type:"button",className:c,onclick:f},t);
+const go=v=>{S.v=v;draw();scrollTo({top:0});app.querySelector("[tabindex]")?.focus({preventScroll:true})};
+const ego=t=>[el("p",{className:"who"},"Your ego · imagined dialogue inspired by The Ego Carries the Wound"),el("p",{className:"say",tabIndex:-1},t)];
+const openingQuote=kind=>{const [n,cat,q]=OPENING_QUOTES[kind];return el("blockquote",{className:"quote"},el("p",{className:"who"},"A moment with Liam’s words"),el("p",{className:"say"},"“"+q+"”"),el("a",{href:"https://mbnwisdom.com/archive#"+cat+"/"+n},"Reflection "+n))};
+const field=(id,label,ph,area=true)=>{const i=el(area?"textarea":"input",{id,placeholder:ph||"",value:S.d[id]||"",maxLength:area?600:80,oninput:()=>{S.d[id]=i.value}});if(!area)i.type="text";return [el("label",{htmlFor:id},label),i]};
+const BLANK={matter:"I am keeping this between us.",cost:"More than I have said out loud.",offer:"I will give myself a moment before I respond.",name:"Signed in private"};
+const next=v=>()=>{for(const k of ["matter","cost","offer"])if(document.getElementById(k)&&!(S.d[k]||"").trim())S.d[k]=BLANK[k];go(v)};
+const need=(ids,v)=>()=>{const m=ids.find(i=>!(S.d[i]||"").trim());if(!m)return go(v);
+ app.querySelector(".err")?.remove();const w=document.getElementById(m),e=el("p",{className:"err",role:"alert"},w?"Write something here first, even one line.":"Choose one first.");
+ w?(w.after(e),w.focus()):app.querySelector(".opts").after(e)};
+const opts=(key,src)=>el("div",{className:"opts"},...Object.entries(src).map(([k,o])=>{const b=btn(o.t,()=>{S.d[key]=k;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));app.querySelector(".err")?.remove();const m=document.getElementById("matter");if(key==="kind"&&m)m.placeholder=MATTERS[k].ph},"");b.setAttribute("aria-pressed",S.d[key]===k);return b}));
+const row=(...b)=>el("div",{className:"row"},...b);
+const log=()=>{const d=S.d,l=[];const o=["ask","cost","offer","terms","sign"].indexOf(S.v);
+ l.push(["You",d.matter]);if(o>0)l.push(["Your ego",MATTERS[d.kind].say],["You","What are you guarding me from? "+GUARDS[d.guard].t+"?"]);
+ if(o>1)l.push(["Your ego",GUARDS[d.guard].say],["You",d.cost]);if(o>2)l.push(["You",d.offer]);
+ return el("details",{},el("summary",{},"What has been said so far"),...l.map(([w,t])=>el("p",{},el("strong",{},w+": "),t)))};
+const doc=d=>el("article",{className:"doc"},el("h2",{},"The Treaty"),
+ ...[["The matter between us",d.matter],["What the ego was guarding against",GUARDS[d.guard].t],["What it cost",d.cost],["The ego gives up",d.give],["The ego keeps this duty",d.keep],["I agree in return",d.promise]].flatMap(([h,t])=>[el("h3",{},h),el("p",{},t)]),
+ d.at&&el("div",{className:"two"},el("div",{},el("p",{className:"sig"},d.name),"Signed "+fmt(d.at)),el("div",{},el("p",{className:"sig"},"The ego"),"Reopen "+fmt(d.due))));
+const text=d=>`THE TREATY\n\nThe matter between us: ${d.matter}\nWhat the ego was guarding against: ${GUARDS[d.guard].t}\nWhat it cost: ${d.cost}\n\nThe ego gives up: ${d.give}\nThe ego keeps this duty: ${d.keep}\nI agree in return: ${d.promise}\n\nSigned by ${d.name} on ${fmt(d.at)}\nReopen on ${fmt(d.due)}\nhttps://mbnwisdom.com/treaty`;
+const copy=d=>{const b=btn("Copy the treaty",async()=>{try{await navigator.clipboard.writeText(text(d));b.textContent="Copied"}catch{b.textContent="Copy was blocked. Select the text above."}},"alt");return b};
+const keep=t=>{const b=btn(t.kept?"Kept on this device":"Keep it on this device",()=>{t.kept=!t.kept;const ok=save();if(!ok)t.kept=false;b.textContent=!ok?"This browser won't save it. Print or copy it.":t.kept?"Kept. Tap to undo":"Keep it on this device"},"alt");return b};
+const day=t=>{const d=new Date(t);return d.getFullYear()+String(d.getMonth()+1).padStart(2,0)+String(d.getDate()).padStart(2,0)};
+const after1=t=>{const d=new Date(t);d.setDate(d.getDate()+1);return d.getTime()};
+const NOTE="Thirty days ago you signed a treaty with your ego. Who broke it? https://mbnwisdom.com/treaty";
+const gcal=t=>"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Reopen The Treaty")+"&dates="+day(t.due)+"/"+day(after1(t.due))+"&details="+encodeURIComponent(NOTE);
+const ics=t=>{const body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//MBN Wisdom//The Treaty//EN","BEGIN:VEVENT","UID:"+t.id+"-"+day(t.due)+"@mbnwisdom.com","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),"DTSTART;VALUE=DATE:"+day(t.due),"DTEND;VALUE=DATE:"+day(after1(t.due)),"SUMMARY:Reopen The Treaty","DESCRIPTION:Thirty days ago you signed a treaty with your ego.","  Who broke it? https://mbnwisdom.com/treaty","URL:https://mbnwisdom.com/treaty","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Reopen The Treaty","TRIGGER:PT9H","END:VALARM","END:VEVENT","END:VCALENDAR",""].join("\r\n");
+ return el("a",{className:"go",style:"display:inline-flex;align-items:center;text-decoration:none",download:"reopen-the-treaty.ics",href:URL.createObjectURL(new Blob([body],{type:"text/calendar;charset=utf-8"}))},"Add to my calendar")};
+const mail=t=>el("a",{className:"alt",href:"mailto:MBNCoach@gmail.com?subject="+encodeURIComponent("My treaty")+"&body="+encodeURIComponent(text({...t,name:"(signature left out)"})+"\n\nMay Liam talk about this in a video, without my name? (yes or no): ")},"Email it to Liam");
+const V={
+ home:()=>{const now=Date.now();return [0,
+  el("h1",{tabIndex:-1},"The Treaty"),el("p",{},"Your ego has been defending you for years, possibly from something that ended long ago. Sit down across from it. Hear its side, then settle on terms you can both live with."),
+  all.length&&el("section",{},el("h2",{},"Your treaties"),el("div",{className:"list"},...all.map(t=>btn("",()=>{S.id=t.id;go("open")},"")).map((b,i)=>{b.append(all[i].matter,el("small",{},now>=all[i].due?"Ready to reopen":"Reopen "+fmt(all[i].due)));return b}))),
+  el("p",{className:"q"},"What do you keep fighting?"),opts("kind",MATTERS),
+  ...field("matter","Name it in a sentence",S.d.kind?MATTERS[S.d.kind].ph:"One thing. Plain words."),el("p",{className:"soft"},"No names or details needed. You can leave the opening writing boxes blank and reflect silently. We’ll suggest treaty terms for you to review."),
+  row(btn("Take your seat",()=>S.d.kind?next("ask")():need(["kind"],"ask")()))]},
+ ask:()=>[0,openingQuote(S.d.kind),...ego(MATTERS[S.d.kind].say),el("p",{className:"q"},"Ask it: what are you guarding me from?"),opts("guard",GUARDS),
+  row(btn("Press the question",need(["guard"],"cost")),btn("Back",()=>go("home"),"alt")),log()],
+ cost:()=>[1,...ego(GUARDS[S.d.guard].say),...field("cost","Tell it what that protection has cost you","A person, a year, a night's sleep..."),
+  row(btn("Say it",next("offer")),btn("Back",()=>go("ask"),"alt")),log()],
+ offer:()=>{const f=field("offer","What will you do, so it doesn't have to?","I will...");
+  return [2,...ego("I never counted that. I only counted what I kept out. But if I release my defenses, I will disappear. So what are you offering me?"),...f,
+  el("div",{className:"chips"},...[GUARDS[S.d.guard].offer,"I will take one breath before I answer.","I will tell one person the truth sooner."].map(t=>btn(t,()=>{S.d.offer=f[1].value=t;f[1].focus()},"chip"))),
+  row(btn("Make the offer",next("terms")),btn("Back",()=>go("cost"),"alt")),log()]},
+ terms:()=>{const d=S.d,g=GUARDS[d.guard];if(d.gk!==d.guard){d.give=g.give;d.keep=g.keep;d.gk=d.guard}if(d.po!==d.offer){d.promise=d.offer;d.po=d.offer}
+  return [3,...ego("So I can watch the door. I just don't get to own the house. Nobody ever put it to me that way. Put it in writing."),el("p",{className:"soft"},"These are opening terms. Change any word until both sides could keep it."),
+  ...field("give","The ego gives up"),...field("keep","The ego keeps this duty"),...field("promise","I agree in return"),
+  row(btn("Draw up the treaty",need(["give","keep","promise"],"sign")),btn("Back",()=>go("offer"),"alt")),log()]},
+ sign:()=>[3,el("h2",{tabIndex:-1},"Before you sign, say this to it"),el("p",{className:"say"},"I understand why you learned this. I understand what you were trying to save. But we do not live there anymore."),el("p",{className:"soft"},"Inspired by The Ego Carries the Wound"),doc(S.d),...field("name","Sign your name, or leave it blank","",false),
+  row(btn("Sign the treaty",()=>{if(!(S.d.name||"").trim())S.d.name=BLANK.name;const at=Date.now(),{kind,matter,guard,cost,give,keep,promise,name}=S.d;
+   const was=all.find(t=>t.id===S.d.renew);all=all.filter(t=>t.id!==S.d.renew);
+   all.unshift({kept:!!was?.kept,id:"t"+at,kind,matter,guard,cost,give,keep,promise,name,at,due:plus30(at)});save();S={v:"open",id:"t"+at,d:{},fresh:1};go("open")}),btn("Change the terms",()=>go("terms"),"alt"))],
+ open:()=>{const t=all.find(x=>x.id===S.id);if(!t)return V.home();const due=Date.now()>=t.due;
+  const kids=[4,el("h2",{tabIndex:-1},S.fresh?"It's signed. The shield is down.":due?"Thirty days have passed":"Your treaty"),
+   S.fresh&&el("p",{},`Come back on ${fmt(t.due)} and see who broke it. To find it here that day, tap Keep it on this device below, or print it.`),doc(t)];
+  const [n,q]=QUOTES[t.guard];
+  kids.push(el("h2",{},"Set the date"),row(ics(t),el("a",{className:"alt",href:gcal(t),target:"_blank",rel:"noopener"},"Google Calendar")),el("p",{className:"soft"},"The reminder only says to reopen your treaty. Nothing you wrote goes in it."),
+   el("h2",{style:"margin-top:30px"},"Keep your copy"),row(keep(t),btn("Print it",()=>print(),"alt"),copy(t)),
+   el("blockquote",{className:"quote"},el("p",{className:"who"},"Carry this with you"),el("p",{className:"say"},q),el("a",{href:"https://mbnwisdom.com/archive#collection/"+n},"Reflection "+n)));
+  if(n==="14847")kids.at(-1).querySelector("a").href="https://mbnwisdom.com/archive#ego/14847";
+  if(!S.fresh){kids.push(el("p",{className:"q"},due?"Who broke it?":"Reopening early? Who broke it?"),
+   el("div",{className:"opts"},...Object.entries(OUT).map(([k,o])=>btn(o[0],()=>{S.out=k;go("after")},""))))}
+  kids.push(el("section",{className:"more"},el("h2",{},"Share your treaty with Liam"),el("p",{},"Only if you want to. This opens your own email app with the treaty in it and your signature left out. Read it and change anything before you send. He will see the address you send from."),row(mail(t))),
+   el("section",{className:"more"},el("h2",{},"Keep the conversation going"),el("p",{},...(t.kind==="grudge"?[el("a",{href:"https://a.co/d/03tpTknG"},"Forgiving Who We Used to Be")," stays with this question longer. Or join "]:["Join "]),el("a",{href:"https://mbnwisdom.com/#circle"},"the Reader's Circle")," for ten illustrated reflections, free.")));
+  kids.push(row(btn("Back to the start",()=>{S={v:"home",d:{}};go("home")},"alt"),!S.fresh&&(()=>{let sure=0;const b=btn("Delete this treaty",()=>{if(!sure){sure=1;b.textContent="Tap again to delete for good";return}all=all.filter(x=>x.id!==t.id);save();S={v:"home",d:{}};go("home")},"alt");return b})()));return kids},
+ after:()=>{const t=all.find(x=>x.id===S.id);if(!t)return V.home();return [S.out==="ego"?1:4,...ego(OUT[S.out][1]),el("p",{},"You don't have to answer that today. Carry the question with you."),
+  row(btn("Renew for 30 days",()=>{t.at=Date.now();t.due=plus30(t.at);save();S.fresh=1;go("open")}),
+   btn("Renegotiate the terms",()=>{S={v:"terms",d:{...t,offer:t.promise,gk:t.guard,po:t.promise,name:"",at:0,renew:t.id}};go("terms")},"alt"),
+   btn("Back to the start",()=>{S={v:"home",d:{}};go("home")},"alt"))]}
+};
+const draw=()=>{const [s,...k]=V[S.v]();stage.setAttribute("class","s"+s);app.replaceChildren(...k.filter(Boolean))};
+draw();
+}
 </script>
-</body></html>
+</body>
+</html>
