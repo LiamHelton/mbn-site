@@ -427,20 +427,66 @@
   }
 </style>
 <style>.mbn-nav{position:fixed;top:14px;right:14px;left:14px;z-index:9999;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;pointer-events:none}.mbn-nav a{pointer-events:auto;padding:10px 13px;border:1px solid rgba(224,189,140,.55);background:rgba(20,20,20,.94);color:#e0bd8c;text-decoration:none;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:999px}.mbn-nav a:focus-visible{outline:2px solid #e0bd8c;outline-offset:3px}#archive{scroll-margin-top:90px}.fd-mirror{display:block;width:fit-content;margin:24px auto 0;color:#e0bd8c;border:1px solid #c49555;padding:14px 20px;text-decoration:none;font:600 12px Inter,sans-serif}.hero-tune{display:inline-block;margin:24px auto;padding:14px 22px;color:#e0bd8c;border:1px solid #c49555;text-decoration:none;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}@media(max-width:520px){.mbn-nav{justify-content:center}.mbn-nav a{font-size:10px;padding:10px}.fd-manual{margin-bottom:20px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fd-card{transition:none}}</style><link rel="manifest" href="/mbn.webmanifest"><meta name="theme-color" content="#141311"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MBN Wisdom"><link rel="apple-touch-icon" href="/mbn-icon-180.png">
+<style id="continuum-home-styles">
+/* Continuum entrance. Existing homepage regions and links remain intact. */
+.hero.continuum-home-hero{max-width:var(--maxw);margin:auto;min-height:92vh;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"title door" "copy door" "scroll scroll";gap:14px 48px;align-content:center;align-items:center;text-align:left;padding:112px 28px 58px}
+.continuum-home-title{grid-area:title;align-self:end}
+.continuum-home-copy{grid-area:copy;align-self:start}
+.continuum-home-hero h1{font-size:clamp(42px,6.5vw,76px);margin-bottom:16px;line-height:1.08}
+.continuum-home-hero .eyebrow{margin-bottom:14px}
+.continuum-home-hero p.lede{margin-bottom:8px;font-size:clamp(20px,2.1vw,25px);line-height:1.4}
+.continuum-home-hero p.sub{font-size:16px;margin:10px 0 12px}
+.continuum-home-copy .hero-tune{margin:6px 10px 6px 0}
+.continuum-home-hero .scroll-cue{grid-area:scroll;margin-top:20px;justify-self:center}
+.continuum-home-door{grid-area:door;position:relative;display:block;overflow:hidden;min-height:440px;aspect-ratio:4/5;background:#16120f;border:1px solid var(--gold);border-radius:5px;color:var(--cream);box-shadow:0 16px 60px #0009;text-decoration:none;isolation:isolate}
+.continuum-home-door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:opacity .65s ease,transform .65s ease}
+.continuum-door-open{opacity:0}
+.continuum-door-leaf{opacity:0;clip-path:polygon(26% 8%,74% 8%,74% 85%,26% 85%);transform-origin:26% 50%;pointer-events:none}
+.continuum-door-glow{position:absolute;inset:0;opacity:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 53% 62%,#ffdf9aaa 0%,#d8974948 28%,transparent 70%);mix-blend-mode:screen}
+.continuum-home-door::after{position:absolute;inset:0;content:"";background:linear-gradient(to top,#0c0e10f5 0%,#0c0e10b0 24%,transparent 64%);pointer-events:none}
+.continuum-home-caption{z-index:2;position:absolute;bottom:22px;left:18px;right:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.continuum-home-kicker{color:#e0bd8c;font:600 11px 'Inter',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.continuum-home-caption strong{font:400 clamp(32px,3.2vw,42px)/1.1 'Fraunces',serif;color:var(--cream)}
+.continuum-home-cta{margin-top:10px;display:block;font:600 13px 'Inter',sans-serif;letter-spacing:.14em;background:#e0bd8c;color:#191713;padding:12px 18px;border-radius:2px}
+.continuum-home-door:hover .continuum-door-closed{transform:scale(1.035)}
+.continuum-home-door:focus-visible{outline:3px solid #e0bd8c;outline-offset:5px}
+.continuum-home-door.entering{perspective:900px;pointer-events:none}
+.continuum-home-door.entering .continuum-door-open{animation:mbnReveal 1.9s cubic-bezier(.3,.65,.3,1) forwards}
+.continuum-home-door.entering .continuum-door-leaf{animation:mbnSwing .95s cubic-bezier(.25,.72,.3,1) forwards}
+.continuum-home-door.entering .continuum-door-glow{animation:mbnGlow 1.9s ease-in-out forwards}
+.continuum-home-door.entering .continuum-home-caption{opacity:0;transition:opacity .5s}
+@keyframes mbnReveal{0%{opacity:0;clip-path:inset(0 0 0 100%);transform:scale(1)}22%{opacity:.95;clip-path:inset(0 0 0 54%);transform:scale(1)}62%{opacity:1;clip-path:inset(0);transform:scale(1.03)}100%{opacity:1;clip-path:inset(0);transform:scale(1.18)}}
+@keyframes mbnSwing{0%{opacity:1;transform:rotateY(0deg)}70%{opacity:.96;transform:rotateY(-72deg)}100%{opacity:0;transform:rotateY(-90deg)}}
+@keyframes mbnGlow{0%{opacity:0}20%{opacity:.2}58%{opacity:.9}86%{opacity:.45}100%{opacity:0}}
+
+@media(max-width:760px){.hero.continuum-home-hero{grid-template-columns:1fr;grid-template-areas:"title" "door" "copy" "scroll";gap:22px;min-height:0;text-align:center;padding:120px 24px 60px}.continuum-home-title p{margin:0 auto}.continuum-home-hero h1{font-size:clamp(44px,12vw,68px)}.continuum-home-hero p.lede,.continuum-home-hero p.sub{margin-left:auto;margin-right:auto}.continuum-home-door{width:min(100%,420px);min-height:0;aspect-ratio:4/5;justify-self:center}.continuum-home-copy .hero-tune{margin:6px 4px}.continuum-home-caption strong{font-size:clamp(32px,9vw,43px)}}
+@media(prefers-reduced-motion:reduce){.continuum-home-door img,.continuum-home-door.entering .continuum-home-caption{transition:none}}
+</style>
 </head>
 <body style="background:#141414; margin:0;">
-<nav class="mbn-nav" aria-label="Main navigation"><a href="/app.html">Daily app</a><a href="#archive">Tune In</a><a href="archive.html">Reflections</a><a href="treaty.html">The Treaty</a><a href="https://mbn-shop.fourthwall.com" target="_blank" rel="noopener noreferrer">Apparel</a></nav>
+<nav class="mbn-nav" aria-label="Main navigation"><a href="/app.html">Daily app</a><a href="#archive">Tune In</a><a href="archive.html">Reflections</a><a href="treaty.html">The Treaty</a><a href="continuum.html">The Continuum</a><a href="https://mbn-shop.fourthwall.com" target="_blank" rel="noopener noreferrer">Apparel</a></nav>
 
 <div class="thread-wrap">
 <div class="thread"></div>
 
-<section class="hero">
+<section class="hero continuum-home-hero">
+  <div class="continuum-home-title">
   <div class="eyebrow">MBN · Mind / Body / Nutrition</div>
   <h1>Liam Helton</h1>
   <p class="lede">Seventeen books. One long argument for paying attention.</p>
+  </div>
+  <a class="continuum-home-door" id="mbnDoor" href="continuum.html?enter=1" aria-label="Open the door to The Continuum">
+    <img class="continuum-door-closed" src="continuum/door-closed.svg" width="623" height="623" alt="A dark wooden door with a warm golden light beneath it" fetchpriority="high" decoding="async">
+    <img class="continuum-door-open" src="continuum/door-open.svg" width="623" height="623" alt="" aria-hidden="true" decoding="async">
+    <img class="continuum-door-leaf" src="continuum/door-closed.svg" width="623" height="623" alt="" aria-hidden="true" decoding="async">
+    <span class="continuum-door-glow" aria-hidden="true"></span>
+    <span class="continuum-home-caption"><span class="continuum-home-kicker">MBN Wisdom presents</span><strong>The Continuum</strong><span class="continuum-home-cta">OPEN THE DOOR</span></span>
+  </a>
+  <div class="continuum-home-copy">
   <p class="sub">Since 2010, Liam has written over fifteen thousand numbered reflections: on the ego, love, death, money, faith, and the mind that gets in the way of all of it. These books are what came of the ones worth keeping.</p>
   <a class="hero-tune" href="#archive">Turn the dial. Meet yourself.</a>
   <a class="hero-tune" href="/app.html">Keep MBN Wisdom on your phone ↗</a>
+  </div>
   <div class="scroll-cue"><div class="line"></div>Scroll</div>
 </section>
 
@@ -1044,5 +1090,7 @@
   window.addEventListener("pointercancel",pointerUp);
 })();
 </script>
-</body>
+<script id="continuum-home-script">
+(function(){const link=document.getElementById('mbnDoor');if(!link)return;link.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();if(link.classList.contains('entering'))return;link.classList.add('entering');setTimeout(function(){location.href=link.href},1850);});})();
+</script></body>
 </html>
