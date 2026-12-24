@@ -1,9 +1,9 @@
 'use strict';
-const CACHE='mbn-practice-v3';
-const SHELL=['/app.html','/mbn-app.css','/mbn-app.js','/mbn.webmanifest','/mbn-icon-180.png','/mbn-icon-192.png','/mbn-icon-512.png','/mbn-icon-maskable.png','/archive.html','/coffee-with-liam.html'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL))));
+const CACHE='mbn-practice-v4';
+const SHELL=['/app.html','/mbn-app.css','/mbn-app.js','/mbn.webmanifest','/mbn-icon-180.png','/mbn-icon-192.png','/mbn-icon-512.png','/mbn-icon-maskable.png','/archive.html','/coffee-with-liam.html','/world/infinite-library.svg'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('mbn-practice-')&&key!==CACHE).map(key=>caches.delete(key)))),self.clients.claim()])));
-function eligible(url){return ['/app','/app.html','/archive','/archive.html','/coffee-with-liam','/coffee-with-liam.html',...SHELL.slice(1,8)].includes(url.pathname);}
+function eligible(url){return ['/app','/app.html','/archive','/archive.html','/coffee-with-liam','/coffee-with-liam.html','/world/infinite-library.svg',...SHELL.slice(1,8)].includes(url.pathname);}
 self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url);
  if(req.method!=='GET'||url.origin!==self.location.origin||!eligible(url))return;
