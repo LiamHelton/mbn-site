@@ -22,3 +22,16 @@ const reflections=window.MBN_DAILY||[];let index=0;
 function showReflection(){if(!reflections.length)return;const r=reflections[index];el('dailyQuote').textContent=r.text;el('dailyNum').textContent='Liam Helton · Reflection '+r.id;el('openOriginal').href='/archive.html#'+r.cat+'/'+r.id;}
 if(reflections.length){const now=new Date(),day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);index=((day%reflections.length)+reflections.length)%reflections.length;showReflection();}
 el('turn').onclick=()=>{if(reflections.length){index=(index+1)%reflections.length;showReflection();}};
+
+
+(function(){
+ const button=el('atmosphereToggle'),label=el('atmosphereLabel'),sound=el('atmosphereAudio');
+ if(!button||!label||!sound)return;
+ sound.volume=.72;
+ function reflect(){const playing=!sound.paused;button.setAttribute('aria-pressed',String(playing));label.textContent=playing?'Atmosphere on':'Enable atmosphere'}
+ sound.addEventListener('play',reflect);sound.addEventListener('pause',reflect);
+ sound.addEventListener('error',()=>{reflect();label.textContent='Music unavailable'});
+ button.addEventListener('click',async()=>{if(!sound.paused){sound.pause();return}try{await sound.play();reflect()}catch(e){reflect();label.textContent='Tap to retry sound'}});
+ window.addEventListener('pagehide',()=>sound.pause());
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.pause()});
+})();
