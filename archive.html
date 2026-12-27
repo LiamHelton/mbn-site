@@ -215,6 +215,7 @@ const CATS = [
 ];
 
 const R = [
+  {"id":"14923","cat":"ego","text":"Each of us carries some dysfunction from our past. And through belief, we give it life in the present. Within us exists both the ego and the soul. The soul carries gifts the ego has yet to make room for. Perhaps that is the very challenge of this dimension—to surrender who we believe we are long enough to discover who we truly are."},
   {"id":"14922","cat":"mindset","text":"We are living within a dream bubble. You may not choose every experience, but you can influence the emotions through which you experience it. Choose wisely. For consciousness is both the dreamer and the observer."},
   {"id":"14921","cat":"purpose","text":"Sometimes one must wait for the world to catch up to an idea. What makes little sense to people today may become common sense tomorrow. It may not be the idea that needs to evolve, but the consciousness of those receiving it."},
   {"id":"14920","cat":"family","text":"My greatest wish for my children is that they not only draw from the wisdom I’ve gathered, but awaken to the wisdom their own souls carry. In that awakening, I would find peace, knowing all will be well.<br><br>#MBNWisdom #SoulAwakening #AParentsLove"},
@@ -16790,7 +16791,7 @@ function trapFocus(e,ov){
 function openSheet(r){
   const cat=CATS.find(c=>c.key===r.cat);
   const ov=document.createElement("div");ov.className="overlay";
-  ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="reflectionTitle"><button class="close" aria-label="Close">&times;</button><div class="tag" id="reflectionTitle">${cat.name} · No. ${r.id}</div>${r.img?`<img class="figure" src="${r.img}" alt="Artwork accompanying reflection ${r.id}">`:""}<blockquote>${r.text}</blockquote>${r.id==="14922"?`<p><a class="pill gold" href="/living-archive?path=consciousness&amp;reflection=14922&amp;watch=1">Experience the wisdom · watch the film →</a></p>`:""}<div class="sheet-actions"><button class="pill gold" id="mirrorBtn">What does this reveal in you?</button><button class="pill" id="shareBtn">Copy link to this reflection</button><button class="pill" id="anotherBtn">Show another in this theme</button></div></div>`;
+  ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="reflectionTitle"><button class="close" aria-label="Close">&times;</button><div class="tag" id="reflectionTitle">${cat.name} · No. ${r.id}</div>${r.img?`<img class="figure" src="${r.img}" alt="Artwork accompanying reflection ${r.id}">`:""}<blockquote>${r.text}</blockquote>${["14922","14923"].includes(r.id)?`<p><a class="pill gold" href="/living-archive?path=consciousness&amp;reflection=${r.id}&amp;watch=1">Experience the wisdom · watch the film →</a></p>`:""}<div class="sheet-actions"><button class="pill gold" id="mirrorBtn">What does this reveal in you?</button><button class="pill" id="shareBtn">Copy link to this reflection</button><button class="pill" id="anotherBtn">Show another in this theme</button></div></div>`;
   const restoreFocus=document.activeElement,oldOverflow=document.body.style.overflow;
   document.body.style.overflow="hidden";document.body.appendChild(ov);
   const close=()=>{document.removeEventListener("keydown",keys);ov.remove();document.body.style.overflow=oldOverflow;if(restoreFocus?.isConnected)restoreFocus.focus();};
