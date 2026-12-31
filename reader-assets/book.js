@@ -108,10 +108,11 @@ window.MBN_READER_BOOK = {
       "paragraphs": [
         "More reflections. More room to question. A place to remember who you are.",
         "Explore MBNWisdom.com",
-        "For a personal conversation, explore Coffee with Billy through the website.",
+        "For a personal conversation, explore Coffee with Liam through the website.",
         "Share this booklet with someone who may recognize their own station in these pages.",
         "Frequency and vibration are used here as spiritual metaphors for lived experience and patterns of response."
       ]
     }
   ]
 };
+
