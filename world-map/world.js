@@ -39,6 +39,19 @@ for(let j of [-5,5]){box(x+j,2,z,8,16,9,c);box(x+j,18,z,9,1.6,10,'#c4d8e5');cyli
 box(x,10,z,15,.8,3,'#d2c1a2');room.anchor=29
 }else if(kind==='spire'){
 cylinder(x,z,2,3,12,10,'#7a759d',12);cylinder(x,z,5,14,9,6,'#aa96c4',8);cylinder(x,z,19,10,6,.45,'#cfb5e5',8);cylinder(x,z,29,3,.6,0.05,'#f6df9b',8);room.anchor=35
+}else if(kind==='observatory'){
+// A distinct observatory: a midnight-blue drum, brass bands, a split dome and a rising optical instrument.
+cylinder(x,z,2,1.3,11.7,11.7,'#d4b278',24);
+cylinder(x,z,3.3,5.5,10.8,10.8,'#386986',24);
+cylinder(x,z,8.8,1.1,11.2,11.2,'#f3c87d',24);
+dome(x,z,9.9,10.4,9.3,'#5f94ab');
+for(let i=0;i<10;i++){let a=i*Math.PI/5;box(x+Math.cos(a)*10.5,4,z+Math.sin(a)*10.5,.9,3,.9,'#f0c477',a)}
+// A golden optical crown rising above the dome, with a bright star at its tip.
+cylinder(x,z,18,1.6,4.5,4.1,'#dfb778',20);
+cylinder(x,z,19.6,5.5,3.2,2.8,'#2d5873',16);
+cylinder(x,z,25.1,1.3,4.2,3.8,'#ffd68d',20);
+cylinder(x,z,26.4,.7,2.9,2.9,'#d8f7ee',20);
+cylinder(x,z,27.1,2.2,.8,0.1,'#fff3cb',8);room.anchor=34
 }else if(kind==='obelisk'){
 cylinder(x,z,2,2,10,8,'#a1a09a',8);cylinder(x,z,4,18,3.4,2.2,'#e3ca89',4);cylinder(x,z,22,4,2.2,0,'#ffeeab',4);room.anchor=29
 }else{
@@ -51,6 +64,33 @@ function depth(f){return f.v.reduce((s,v)=>s+project(v)[2],0)/f.v.length}
 function glow(x,y,r,color){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(.32,color.replace(/,[^,]+\)$/,',.16)'));g.addColorStop(1,'rgba(255,218,134,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
 function projectedLine(points,color,width,blur=0){ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';if(blur){ctx.shadowBlur=blur;ctx.shadowColor=color}ctx.beginPath();points.forEach((p,i)=>{let q=project(p);if(i)ctx.lineTo(q[0],q[1]);else ctx.moveTo(q[0],q[1])});ctx.stroke();ctx.restore()}
 function circleWorld(x,z,r,y,n=60){return Array.from({length:n+1},(_,i)=>{let a=i*2*Math.PI/n;return [x+Math.cos(a)*r,y,z+Math.sin(a)*r]})}
+// Cosmic halo is subtle at rest; selecting the observatory releases one smooth expanding starburst.
+function observatoryEffect(){
+  const r=rooms.find(room=>room.id==='observatory');if(!r)return;
+  const active=selected===r, p=project([r.x,23,r.z]), unit=Math.max(1,scale);
+  glow(p[0],p[1],(active?21:14)*unit,active?'rgba(244,203,128,.47)':'rgba(133,220,232,.23)');
+  // These tilted three-dimensional orbital loops remain recognizable as the map rotates.
+  for(let j=0;j<2;j++){
+    let a=j*Math.PI/2+.55;
+    let points=Array.from({length:65},(_,i)=>{
+      let t=i*Math.PI/32,R=12.8+j*1.8;
+      return [r.x+R*Math.cos(t)*Math.cos(a)-R*.58*Math.sin(t)*Math.sin(a),22+R*.52*Math.sin(t),r.z+R*Math.cos(t)*Math.sin(a)+R*.58*Math.sin(t)*Math.cos(a)]
+    });
+    projectedLine(points,j?'rgba(132,229,229,.65)':'rgba(255,216,145,.77)',active?1.65:1.1,active?7:3);
+  }
+  if(!active||reduced)return;
+  const age=Math.min(1,Math.max(0,(performance.now()-routeStart)/1500));if(age>=1)return;
+  const t=1-Math.pow(1-age,3),fade=Math.pow(1-age,1.45);
+  // Expanding wave travels smoothly; no flicker or rapid flashing.
+  for(let j=0;j<2;j++)projectedLine(circleWorld(r.x,r.z,9+t*(22+j*7),2.3+j*.18,64),'rgba(255,218,148,'+(fade*(.52-j*.12))+')',1.4,6);
+  for(let i=0;i<20;i++){
+    const a=i*Math.PI*2/20, d=4+(12+(i%5)*2.5)*t;
+    const x=r.x+Math.cos(a)*d,z=r.z+Math.sin(a)*d,y=22+(5+(i%3)*2)*t;
+    const q=project([x,y,z]),tail=project([r.x+Math.cos(a)*Math.max(2,d-3),y-1.5,r.z+Math.sin(a)*Math.max(2,d-3)]);
+    ctx.save();ctx.strokeStyle='rgba('+(i%2?'148,232,233':'255,221,158')+','+(fade*.83)+')';ctx.lineWidth=1.25;ctx.beginPath();ctx.moveTo(tail[0],tail[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();
+    ctx.fillStyle='rgba(255,240,198,'+fade+')';ctx.beginPath();ctx.arc(q[0],q[1],Math.max(.75,1.5*unit),0,2*Math.PI);ctx.fill();ctx.restore();
+  }
+}
 function render(){
 const dpr=Math.min(devicePixelRatio||1,2);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
 for(let [x,y,r,a] of stars){ctx.fillStyle='rgba(230,220,196,'+a+')';ctx.beginPath();ctx.arc(x*width,y*height,r,0,Math.PI*2);ctx.fill()}
@@ -65,15 +105,15 @@ let a=[0,.5,0],b=[selected.x,.5,selected.z];projectedLine([a,b],'rgba(255,220,13
 let age=Math.max(0,Math.min(1,(performance.now()-routeStart)/1600));let head=reduced?1:age;for(let j=0;j<5;j++){let t=Math.max(0,head-j*.05);let p=project([b[0]*t,1.2,b[2]*t]);glow(p[0],p[1],7*scale,'rgba(255,232,168,.7)');ctx.beginPath();ctx.fillStyle='#fff8d9';ctx.arc(p[0],p[1],1.6,0,Math.PI*2);ctx.fill()}}
 
 let pinPoints=rooms.map(r=>{const p=project([r.x,r.anchor,r.z]),b=pinById[r.id];b.style.display=focused&&r!==selected&&(p[0]<10||p[0]>width-10||p[1]<10||p[1]>height-10)?'none':'';return {r,p,b,x:p[0],y:p[1]-13,w:b.offsetWidth,h:b.offsetHeight}}).filter(x=>x.w>0&&x.h>0)
-faces.slice().sort((a,b)=>depth(a)-depth(b)).forEach(drawFace);
+faces.slice().sort((a,b)=>depth(a)-depth(b)).forEach(drawFace);observatoryEffect();
 let beacon=project([selected.x,selected.anchor-6,selected.z]);glow(beacon[0],beacon[1],13*scale,'rgba(255,221,148,.42)');
 const cl=(v,min,max)=>Math.min(max,Math.max(min,v));for(let k=0;k<18;k++){for(let i=0;i<pinPoints.length;i++){let a=pinPoints[i];for(let j=i+1;j<pinPoints.length;j++){let b=pinPoints[j],dx=b.x-a.x,dy=b.y-a.y,xOverlap=(a.w+b.w)/2+4-Math.abs(dx),yOverlap=(a.h+b.h)/2+5-Math.abs(dy);if(xOverlap>0&&yOverlap>0){if(yOverlap<xOverlap){let n=(dy>=0?1:-1)*(yOverlap/2+.5);a.y-=n;b.y+=n}else{let n=(dx>=0?1:-1)*(xOverlap/2+.5);a.x-=n;b.x+=n}}}a.x=cl(a.x,a.w/2+4,width-a.w/2-4);a.y=cl(a.y,a.h/2+4,height-a.h/2-4)}}
 pinPoints.forEach(({b,p,x,y,r,h})=>{ctx.strokeStyle=r.id===selected.id?'#ffe2a2':'#a3adbd88';ctx.lineWidth=r.id===selected.id?1.8:1;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(x,y+h/2);ctx.stroke();b.style.left=x+'px';b.style.top=y+'px';b.style.zIndex=r.id===selected.id?'20':String(Math.round(p[2]+90));});
 }
 function resize(){width=stage.clientWidth;height=stage.clientHeight;let d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*d);canvas.height=Math.round(height*d);render()}
-function choose(room,scroll=false){selected=room;routeStart=performance.now();if(focused)fly(room);byId('roomTitle').textContent=room.title;byId('roomStatus').textContent=room.label;byId('roomDesc').textContent=room.desc;let links=byId('roomLinks');links.replaceChildren();room.links.forEach(([name,url])=>{let a=document.createElement('a');a.href=url.startsWith('/')?base+url:url;a.textContent=name;links.appendChild(a)});rooms.forEach(r=>{pinById[r.id].classList.toggle('selected',r===room);roomById[r.id].classList.toggle('selected',r===room);pinById[r.id].setAttribute('aria-pressed',String(r===room));roomById[r.id].setAttribute('aria-pressed',String(r===room))});render();if(!reduced)paint();if(scroll&&innerWidth<=850)byId('panel').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-rooms.forEach(r=>{let p=document.createElement('button');p.className='pin '+r.state;p.type='button';p.textContent=r.short;p.setAttribute('aria-label','Explore '+r.title);if(r.id==='compass'||r.state==='future'){let e=document.createElement('em');e.textContent=r.id==='compass'?'START HERE':'UNDER REVIEW';p.appendChild(e)}labels.appendChild(p);pinById[r.id]=p;p.addEventListener('click',()=>choose(r,true));
-let b=document.createElement('button');b.className='room-button';b.type='button';let sw=document.createElement('span');sw.className='swatch';sw.style.backgroundColor=r.color;sw.setAttribute('aria-hidden','true');b.appendChild(sw);let t=document.createElement('span'),s=document.createElement('b'),sm=document.createElement('small');s.textContent=r.title;sm.textContent=r.label;t.append(s,sm);b.append(t);list.appendChild(b);roomById[r.id]=b;b.onclick=()=>choose(r,true)})
+function choose(room,scroll=false){selected=room;routeStart=performance.now();byId('discoverToday').setAttribute('aria-pressed',String(room.id==='observatory'));if(focused)fly(room);byId('roomTitle').textContent=room.title;byId('roomStatus').textContent=room.label;byId('roomDesc').textContent=room.desc;let links=byId('roomLinks');links.replaceChildren();room.links.forEach(([name,url])=>{let a=document.createElement('a');a.href=url.startsWith('/')?base+url:url;a.textContent=name;links.appendChild(a)});rooms.forEach(r=>{pinById[r.id].classList.toggle('selected',r===room);roomById[r.id].classList.toggle('selected',r===room);pinById[r.id].setAttribute('aria-pressed',String(r===room));roomById[r.id].setAttribute('aria-pressed',String(r===room))});render();if(!reduced)paint();if(scroll&&innerWidth<=850)byId('panel').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+rooms.forEach(r=>{let p=document.createElement('button');p.className='pin '+r.state+(r.id==='observatory'?' observatory-pin':'');p.dataset.roomId=r.id;p.type='button';p.textContent=r.short;p.setAttribute('aria-label','Explore '+r.title);if(r.id==='compass'||r.state==='future'){let e=document.createElement('em');e.textContent=r.id==='compass'?'START HERE':'UNDER REVIEW';p.appendChild(e)}labels.appendChild(p);pinById[r.id]=p;p.addEventListener('click',()=>choose(r,true));
+let b=document.createElement('button');b.className='room-button'+(r.id==='observatory'?' observatory-directory':'');b.dataset.roomId=r.id;b.type='button';let sw=document.createElement('span');sw.className='swatch';sw.style.backgroundColor=r.color;sw.setAttribute('aria-hidden','true');b.appendChild(sw);let t=document.createElement('span'),s=document.createElement('b'),sm=document.createElement('small');s.textContent=r.title;sm.textContent=r.label;t.append(s,sm);b.append(t);list.appendChild(b);roomById[r.id]=b;b.onclick=()=>choose(r,true)})
 const pointers=new Map();let last=null;stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;stage.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);last=null});stage.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;let old=pointers.get(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===1){angle+=(e.clientX-old[0])*.008;tilt=Math.max(.45,Math.min(1.53,tilt+(e.clientY-old[1])*.005))}else{let a=[...pointers.values()],distance=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(last)zoom=Math.max(.72,Math.min(1.8,zoom*distance/last));last=distance}paint()});function end(e){pointers.delete(e.pointerId);last=null}stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);function fly(room){focused=true;byId('focusRoom').textContent='Return to the whole world';const t={x:room.x,z:room.z,zoom:1.48,tilt:.83};moveCamera(t)}
 function moveCamera(t){if(reduced){focusX=t.x;focusZ=t.z;zoom=t.zoom;tilt=t.tilt;render();return}anim={from:[focusX,focusZ,zoom,tilt],to:[t.x,t.z,t.zoom,t.tilt]};animStart=performance.now();paint()}
 function whole(){focused=false;byId('focusRoom').textContent='Fly to this chamber';moveCamera({x:0,z:0,zoom:1,tilt:.96})}
@@ -81,6 +121,7 @@ function paint(){if(!frame)frame=requestAnimationFrame(now=>{frame=0;if(anim){le
 stage.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom=Math.max(.72,Math.min(1.8,zoom-e.deltaY*.002));paint()},{passive:false});
 byId('left').onclick=()=>{angle-=Math.PI/7;paint()};byId('right').onclick=()=>{angle+=Math.PI/7;paint()};byId('minus').onclick=()=>{zoom=Math.max(.72,zoom-.15);paint()};byId('plus').onclick=()=>{zoom=Math.min(1.8,zoom+.15);paint()};byId('overhead').onclick=()=>{tilt=1.52;paint()};byId('reset').onclick=()=>{angle=-.18;whole()};
 byId('focusRoom').onclick=()=>{if(focused)whole();else fly(selected);if(innerWidth<=850)stage.scrollIntoView({block:'center',behavior:reduced?'auto':'smooth'})};
+byId('discoverToday').onclick=()=>choose(rooms.find(r=>r.id==='observatory'),true);
 byId('nextRoom').onclick=()=>{let i=rooms.indexOf(selected);choose(rooms[(i+1)%rooms.length],false)};
 byId('dawn').onclick=()=>{dawn=!dawn;document.querySelector('.mapbox').classList.toggle('dawn',dawn);byId('dawn').setAttribute('aria-pressed',String(dawn));byId('dawn').textContent=dawn?'Starlight':'Dawn';paint()};
 new ResizeObserver(resize).observe(stage);resize();choose(rooms[0]);
